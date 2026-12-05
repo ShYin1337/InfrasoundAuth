@@ -1,0 +1,141 @@
+# InfrasoundAuth configuration
+# Colors use & codes.
+
+server-name: "Infrasound Server"
+
+login-world: "debug"
+main-world: "world"
+transfer-target-name: "world"
+post-login-countdown-seconds: 0
+
+classic-pearl-mechanism:
+  enabled: true
+
+post-login-location:
+  enabled: true
+  mode: "last-location"        # spawn | last-location
+  save-last-location: true
+
+post-login-commands:
+  enabled: false
+  executor: "console"          # console | player
+  commands:
+    - "say %player% passed auth"
+
+login-world-generation:
+  type: "void"                 # void | flat | normal
+
+login-world-settings:
+  void-world: true
+  isolate-state: true
+  game-mode: "ADVENTURE"
+  clear-inventory: true
+  reset-exp: true
+  clear-effects: true
+  reset-health: true
+  restore-snapshot: true
+  restore-snapshot-at-spawn: false
+  disable-mob-spawn: true
+  disable-weather: true
+  lock-time: true
+  time: 13000
+  invulnerable: true
+  freeze-player: true
+  hide-others: true
+
+password-min-length: 3
+max-login-attempts: 8
+login-lock-minutes: 3
+
+password-strength:
+  require-uppercase: false
+  require-lowercase: false
+  require-number: false
+  require-symbol: false
+
+remember-session:
+  enabled: true
+  expire-minutes: 1440
+
+security-log:
+  enabled: true
+
+multi-server:
+  server-role: "standalone"    # standalone | login | backend
+  enabled: false
+  transfer-mode: "local"       # local | proxy | native-transfer
+  target-server: "world"
+  native-transfer:
+    host: "127.0.0.1"
+    port: 25565
+  plugin-message-channel: "BungeeCord"
+  fallback-to-local-world: true
+  backend-verified-window-seconds: 300
+
+bridge-verification:
+  enabled: false
+  type: "file"                 # file | database
+  directory: "InfrasoundAuthBridge"
+  secret: ""
+  require-ip-match: true
+  require-uuid-match: true
+  consume-on-success: true
+  illegal-bypass-kick: "Identity not verified. Please login first."
+
+storage:
+  type: "yaml"                 # yaml | sqlite | mysql | mariadb
+  sqlite:
+    file: "PlayerInfo/players.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "infrasoundauth"
+    username: "root"
+    password: ""
+    jdbc-url: ""
+
+message-toggles:
+  default: true
+  welcome-title: true
+  welcome-register-subtitle: true
+  welcome-login-subtitle: true
+  login-help: true
+  register-help: true
+  password-wrong: true
+  login-locked: true
+  password-changed: true
+  remember-login-success: true
+  command-blocked: true
+  chat-blocked: true
+  unverified-kick: true
+  backend-unverified-kick: true
+  main-world-missing: true
+
+messages:
+  welcome-title: "&d&l%player%"
+  welcome-register-subtitle: "&7Type &e/register <pwd> <pwd> &7to create an account."
+  welcome-login-subtitle: "&7Type &e/login <pwd> &7to sign in."
+  login-help: "&cUsage: /login <password>"
+  register-help: "&cUsage: /register <password> <confirm>"
+  password-wrong: "&cWrong password. Left: &e%left%"
+  login-locked: "&cToo many failures. Locked."
+  password-changed: "&aPassword changed."
+  remember-login-success: "&aAuto login succeeded."
+  command-blocked: "&cOnly /register /login /changepwd allowed."
+  chat-blocked: "&cChat disabled before login."
+  unverified-kick: "&cVerification incomplete."
+  backend-unverified-kick: "&cIdentity not verified. Please login first."
+  main-world-missing: "&cMain world not found."
+
+state-messages:
+  first-enter: { enabled: false, messages: ["&7Use /register to start."] }
+  logging-in:  { enabled: false, messages: ["&7Use /login to sign in."] }
+  verification-success: { enabled: false, messages: ["&aVerified."] }
+  locked:      { enabled: false, messages: ["&cAccount locked."] }
+
+custom-messages:
+  join-message: "&e%player% joined the game"
+  quit-message: "&e%player% left the game"
+  on-join: { enabled: false, messages: [] }
+  after-login: { enabled: false, messages: [] }
+  after-register: { enabled: false, messages: [] }

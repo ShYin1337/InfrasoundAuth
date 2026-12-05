@@ -1,0 +1,27 @@
+name: InfrasoundAuth
+version: 1.0.1
+main: ShYin.me.InfrasoundAuth.InfrasoundAuth
+api-version: '1.20'
+author: ShYin
+description: Secure account authentication for Infrasound Network.
+commands:
+  register:
+    description: Create an account.
+    usage: /register <password> <confirm>
+  login:
+    description: Log in.
+    usage: /login <password>
+  changepwd:
+    description: Change your password.
+    usage: /changepwd <old> <new>
+  rememberlogin:
+    description: Toggle remembered session.
+    usage: /rememberlogin <on|off>
+  infrasoundauth:
+    description: Admin commands.
+    usage: /infrasoundauth <reload|info|unlock|resetpwd>
+    aliases: [ia, isa]
+permissions:
+  infrasoundauth.admin:
+    description: Admin commands.
+    default: op

@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+    id 'idea'
+}
+
+group = 'com.mc'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Purpur'
+        url = 'https://repo.purpurmc.org/snapshots'
+    }
+}
+
+dependencies {
+    compileOnly 'org.purpurmc.purpur:purpur-api:1.21.5-R0.1-SNAPSHOT'
+}
+
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE   // <--- 加这一行
+    from(sourceSets.main.resources.srcDirs) {
+        include 'plugin.yml'
+        include 'config.yml'
+        include 'lang/*.yml'
+    }
+}
+
+jar {
+    archiveBaseName.set('InfrasoundAuth')
+    archiveVersion.set('3.8.128')
+    from processResources
+}
+
+compileJava {
+    options.encoding = 'UTF-8'
+}
